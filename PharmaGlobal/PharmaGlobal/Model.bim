@@ -1,0 +1,478 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1500,
+  "model": {
+    "culture": "pt-PT",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/JOAO-GONCALO\\MEIBI2026;PharmaGlobal",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "JOAO-GONCALO\\MEIBI2026",
+            "database": "PharmaGlobal"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "UsernamePassword",
+          "Username": "sa",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "dArmazens",
+        "columns": [
+          {
+            "name": "COD_ARMAZEM",
+            "dataType": "string",
+            "sourceColumn": "COD_ARMAZEM"
+          },
+          {
+            "name": "COD_UNIDADE_HOSPITALAR",
+            "dataType": "string",
+            "sourceColumn": "COD_UNIDADE_HOSPITALAR"
+          },
+          {
+            "name": "ATIVO",
+            "dataType": "boolean",
+            "sourceColumn": "ATIVO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/JOAO-GONCALO\\MEIBI2026;PharmaGlobal\",",
+                "    dbo_Armazens = Source{[Schema=\"dbo\",Item=\"Armazens\"]}[Data]",
+                "in",
+                "    dbo_Armazens"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dArtigos",
+        "columns": [
+          {
+            "name": "COD_ARTIGO",
+            "dataType": "int64",
+            "sourceColumn": "COD_ARTIGO"
+          },
+          {
+            "name": "DESCRICAO",
+            "dataType": "string",
+            "sourceColumn": "DESCRICAO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/JOAO-GONCALO\\MEIBI2026;PharmaGlobal\",",
+                "    dbo_Artigos = Source{[Schema=\"dbo\",Item=\"Artigos\"]}[Data]",
+                "in",
+                "    dbo_Artigos"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dCentrosCusto",
+        "columns": [
+          {
+            "name": "COD_CCU",
+            "dataType": "string",
+            "sourceColumn": "COD_CCU"
+          },
+          {
+            "name": "CCU_DESIGN",
+            "dataType": "string",
+            "sourceColumn": "CCU_DESIGN"
+          },
+          {
+            "name": "NS",
+            "dataType": "int64",
+            "sourceColumn": "NS"
+          },
+          {
+            "name": "Id",
+            "dataType": "int64",
+            "sourceColumn": "Id"
+          },
+          {
+            "name": "Group",
+            "dataType": "int64",
+            "sourceColumn": "Group"
+          },
+          {
+            "name": "GROUP_DESCR",
+            "dataType": "string",
+            "sourceColumn": "GROUP_DESCR"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/JOAO-GONCALO\\MEIBI2026;PharmaGlobal\",",
+                "    dbo_CentrosCusto = Source{[Schema=\"dbo\",Item=\"CentrosCusto\"]}[Data]",
+                "in",
+                "    dbo_CentrosCusto"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fCompras",
+        "columns": [
+          {
+            "name": "COD_LINHA",
+            "dataType": "string",
+            "sourceColumn": "COD_LINHA"
+          },
+          {
+            "name": "COD_FORNECEDOR",
+            "dataType": "string",
+            "sourceColumn": "COD_FORNECEDOR"
+          },
+          {
+            "name": "COD_ARTIGO",
+            "dataType": "int64",
+            "sourceColumn": "COD_ARTIGO"
+          },
+          {
+            "name": "COD_ARMAZEM",
+            "dataType": "string",
+            "sourceColumn": "COD_ARMAZEM"
+          },
+          {
+            "name": "QUANTIDADE_MOVIMENTADA",
+            "dataType": "double",
+            "sourceColumn": "QUANTIDADE_MOVIMENTADA"
+          },
+          {
+            "name": "VALOR_MOVIMENTADO",
+            "dataType": "double",
+            "sourceColumn": "VALOR_MOVIMENTADO"
+          },
+          {
+            "name": "DATA_COMPRA",
+            "dataType": "dateTime",
+            "sourceColumn": "DATA_COMPRA"
+          },
+          {
+            "name": "TIPO_MOVIMENTO",
+            "dataType": "string",
+            "sourceColumn": "TIPO_MOVIMENTO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": "fCompras"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fConsumos",
+        "columns": [
+          {
+            "name": "COD_LINHA",
+            "dataType": "string",
+            "sourceColumn": "COD_LINHA"
+          },
+          {
+            "name": "COD_CCU",
+            "dataType": "string",
+            "sourceColumn": "COD_CCU"
+          },
+          {
+            "name": "COD_ARTIGO",
+            "dataType": "int64",
+            "sourceColumn": "COD_ARTIGO"
+          },
+          {
+            "name": "COD_ARMAZEM",
+            "dataType": "string",
+            "sourceColumn": "COD_ARMAZEM"
+          },
+          {
+            "name": "QUANTIDADE_MOVIMENTADA",
+            "dataType": "double",
+            "sourceColumn": "QUANTIDADE_MOVIMENTADA"
+          },
+          {
+            "name": "VALOR_MOVIMENTADO",
+            "dataType": "double",
+            "sourceColumn": "VALOR_MOVIMENTADO"
+          },
+          {
+            "name": "DATA_MOVIMENTO",
+            "dataType": "dateTime",
+            "sourceColumn": "DATA_MOVIMENTO"
+          },
+          {
+            "name": "TIPO_MOVIMENTO",
+            "dataType": "string",
+            "sourceColumn": "TIPO_MOVIMENTO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": "fConsumos"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dFornecedores",
+        "columns": [
+          {
+            "name": "COD_FORNECEDOR",
+            "dataType": "string",
+            "sourceColumn": "COD_FORNECEDOR"
+          },
+          {
+            "name": "NOME_FORNECEDOR",
+            "dataType": "string",
+            "sourceColumn": "NOME_FORNECEDOR"
+          },
+          {
+            "name": "PAIS",
+            "dataType": "string",
+            "sourceColumn": "PAIS"
+          },
+          {
+            "name": "PORTES",
+            "dataType": "int64",
+            "sourceColumn": "PORTES"
+          },
+          {
+            "name": "AVALIACAO",
+            "dataType": "string",
+            "sourceColumn": "AVALIACAO"
+          },
+          {
+            "name": "ATIVO",
+            "dataType": "boolean",
+            "sourceColumn": "ATIVO"
+          },
+          {
+            "name": "DATA_INATIVACAO",
+            "dataType": "string",
+            "sourceColumn": "DATA_INATIVACAO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/JOAO-GONCALO\\MEIBI2026;PharmaGlobal\",",
+                "    dbo_Fornecedores = Source{[Schema=\"dbo\",Item=\"Fornecedores\"]}[Data]",
+                "in",
+                "    dbo_Fornecedores"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "a70e9b44-ae09-444d-bb15-b59f4511b4ca",
+        "fromTable": "fCompras",
+        "fromColumn": "COD_ARTIGO",
+        "toTable": "dArtigos",
+        "toColumn": "COD_ARTIGO"
+      },
+      {
+        "name": "170c975a-8e02-460d-abe3-b69f79ada118",
+        "fromTable": "fConsumos",
+        "fromColumn": "COD_ARTIGO",
+        "toTable": "dArtigos",
+        "toColumn": "COD_ARTIGO"
+      },
+      {
+        "name": "951fb3b6-ed81-4a88-84cd-5fa6fc20c7e2",
+        "fromTable": "fCompras",
+        "fromColumn": "COD_FORNECEDOR",
+        "toTable": "dFornecedores",
+        "toColumn": "COD_FORNECEDOR"
+      },
+      {
+        "name": "905cf991-6eb6-4659-aca3-8fede1abc907",
+        "fromTable": "fConsumos",
+        "fromColumn": "COD_ARMAZEM",
+        "toTable": "dArmazens",
+        "toColumn": "COD_ARMAZEM"
+      },
+      {
+        "name": "b1ade7e3-d7d4-4717-b942-058db179fa84",
+        "fromTable": "fConsumos",
+        "fromColumn": "COD_CCU",
+        "toTable": "dCentrosCusto",
+        "toColumn": "COD_CCU"
+      },
+      {
+        "name": "cc715466-c26d-4d7c-a08f-e28c89c55c22",
+        "fromTable": "fCompras",
+        "fromColumn": "COD_ARMAZEM",
+        "toTable": "dArmazens",
+        "toColumn": "COD_ARMAZEM"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "fCompras",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    // 1. Conexão à base de dados",
+          "    Source = #\"SQL/JOAO-GONCALO\\MEIBI2026;PharmaGlobal\",",
+          "    Origem = Source{[Schema=\"dbo\", Item=\"fCompras\"]}[Data],",
+          "",
+          "    // 2. Primeiro passo dos tipos: Carregamos a data como 'datetime' ",
+          "    // para evitar o erro de leitura inicial do SQL.",
+          "    TiposDefinidos = Table.TransformColumnTypes(Origem, {",
+          "        {\"COD_ARTIGO\",             Int64.Type},",
+          "        {\"QUANTIDADE_MOVIMENTADA\", type number}, ",
+          "        {\"VALOR_MOVIMENTADO\",      type number},",
+          "        {\"DATA_COMPRA\",            type datetime} // Mantemos como datetime aqui",
+          "    }),",
+          "",
+          "    // 3. PASSO DA CORREÇÃO: Extraímos apenas a data e descartamos a hora.",
+          "    // Isto limpa a coluna e remove o erro.",
+          "    ApenasData = Table.TransformColumns(TiposDefinidos,{{\"DATA_COMPRA\", DateTime.Date, type date}}),",
+          "",
+          "    // 4. Remoção de duplicados baseada na linha única",
+          "    SemDuplicados = Table.Distinct(ApenasData, {\"COD_LINHA\"}),",
+          "",
+          "    // 5. A TUA REGRA: Eliminar apenas se AMBOS (Qtd e Valor) forem nulos ou zero.",
+          "    // Assim mantemos acertos financeiros ou de stock isolados.",
+          "    RemoverLixo = Table.SelectRows(SemDuplicados, each ",
+          "        not (",
+          "            ([QUANTIDADE_MOVIMENTADA] = null or [QUANTIDADE_MOVIMENTADA] = 0) and ",
+          "            ([VALOR_MOVIMENTADO]      = null or [VALOR_MOVIMENTADO]      = 0)",
+          "        )",
+          "    ),",
+          "",
+          "    // 6. Transformar nulos sobreviventes em 0 para garantir que o DAX não falhe.",
+          "    SubstituirQtdNula = Table.ReplaceValue(RemoverLixo, null, 0, Replacer.ReplaceValue, {\"QUANTIDADE_MOVIMENTADA\"}),",
+          "    SubstituirValorNulo = Table.ReplaceValue(SubstituirQtdNula, null, 0, Replacer.ReplaceValue, {\"VALOR_MOVIMENTADO\"})",
+          "",
+          "in",
+          "    SubstituirValorNulo"
+        ]
+      },
+      {
+        "name": "fConsumos",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    // 1. Conexão",
+          "    Source = #\"SQL/JOAO-GONCALO\\MEIBI2026;PharmaGlobal\",",
+          "    Origem = Source{[Schema=\"dbo\", Item=\"fConsumos\"]}[Data],",
+          "",
+          "    // 2. Trazemos como 'datetime' para o Power Query não dar erro de leitura inicial",
+          "    TiposDefinidos = Table.TransformColumnTypes(Origem, {",
+          "        {\"COD_ARTIGO\",             Int64.Type},",
+          "        {\"QUANTIDADE_MOVIMENTADA\", type number}, ",
+          "        {\"VALOR_MOVIMENTADO\",      type number},",
+          "        {\"DATA_MOVIMENTO\",         type datetime} // <-- Mantém datetime aqui",
+          "    }),",
+          "",
+          "    // =======================================================================",
+          "    // 3. PASSO MÁGICO: Corta a hora com segurança e transforma em type date",
+          "    // =======================================================================",
+          "    ApenasData = Table.TransformColumns(TiposDefinidos,{{\"DATA_MOVIMENTO\", DateTime.Date, type date}}),",
+          "",
+          "    // 4. Segurança contra duplicados (Nota: agora puxa do passo 'ApenasData')",
+          "    SemDuplicados = Table.Distinct(ApenasData, {\"COD_LINHA\"}),",
+          "",
+          "    // 5. A TUA REGRA: Eliminar apenas o que é \"Zero absoluto\"",
+          "    RemoverLixo = Table.SelectRows(SemDuplicados, each ",
+          "        not (",
+          "            ([QUANTIDADE_MOVIMENTADA] = null or [QUANTIDADE_MOVIMENTADA] = 0) and ",
+          "            ([VALOR_MOVIMENTADO]      = null or [VALOR_MOVIMENTADO]      = 0)",
+          "        )",
+          "    ),",
+          "",
+          "    // 6. Substituir Nulos por 0",
+          "    SubstituirQtdNula = Table.ReplaceValue(RemoverLixo, null, 0, Replacer.ReplaceValue, {\"QUANTIDADE_MOVIMENTADA\"}),",
+          "    SubstituirValorNulo = Table.ReplaceValue(SubstituirQtdNula, null, 0, Replacer.ReplaceValue, {\"VALOR_MOVIMENTADO\"})",
+          "",
+          "in",
+          "    SubstituirValorNulo"
+        ]
+      },
+      {
+        "name": "dCalendario",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    DataMinima = List.Min({List.Min(fCompras[DATA_COMPRA]), List.Min(fConsumos[DATA_MOVIMENTO])}),",
+          "    DataMaxima = List.Max({List.Max(fCompras[DATA_COMPRA]), List.Max(fConsumos[DATA_MOVIMENTO])}),",
+          "",
+          "    DataInicial = Date.StartOfYear(Date.From(DataMinima)),",
+          "    DataFinal = Date.EndOfYear(Date.From(DataMaxima)),",
+          "    ",
+          "    QtdDias = Duration.Days(DataFinal - DataInicial) + 1,",
+          "    ListaDatas = List.Dates(DataInicial, QtdDias, #duration(1, 0, 0, 0)),",
+          "    ",
+          "    #\"Converted to Table\" = Table.FromList(ListaDatas, Splitter.SplitByNothing(), null, null, ExtraValues.Error),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Converted to Table\",{{\"Column1\", type date}}),",
+          "    #\"Renamed Columns\" = Table.RenameColumns(#\"Changed Type\",{{\"Column1\", \"Data\"}}),",
+          "    #\"Inserted Year\" = Table.AddColumn(#\"Renamed Columns\", \"Ano\", each Date.Year([Data]), Int64.Type),",
+          "    #\"Inserted Month\" = Table.AddColumn(#\"Inserted Year\", \"Mês\", each Date.Month([Data]), Int64.Type),",
+          "    #\"Inserted Month Name\" = Table.AddColumn(#\"Inserted Month\", \"Nome do Mês\", each Date.MonthName([Data]), type text),",
+          "    ",
+          "    #\"Inserted Quarter\" = Table.AddColumn(#\"Inserted Month Name\", \"Trimestre\", each \"T\" & Text.From(Date.QuarterOfYear([Data])), type text),",
+          "    ",
+          "    #\"Inserted Day of Week\" = Table.AddColumn(#\"Inserted Quarter\", \"Dia da Semana\", each Date.DayOfWeek([Data]), Int64.Type),",
+          "    #\"Inserted Day Name\" = Table.AddColumn(#\"Inserted Day of Week\", \"Nome do Dia\", each Date.DayOfWeekName([Data]), type text)",
+          "in",
+          "    #\"Inserted Day Name\""
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "800"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

@@ -1,0 +1,8 @@
+C:\Users\al78887\source\repos\PharmaGlobal\PharmaGlobal\bin\Model.asdatabase
+C:\Users\al78887\source\repos\PharmaGlobal\PharmaGlobal\bin\Model.deploymenttargets
+C:\Users\al78887\source\repos\PharmaGlobal\PharmaGlobal\bin\Model.deploymentoptions
+C:\Users\al78887\source\repos\PharmaGlobal\PharmaGlobal\obj\Development\PharmaGlobal.smproj.AssemblyReference.cache
+C:\Users\al78887\source\repos\PharmaGlobal\PharmaGlobal\obj\Development\PharmaGlobal.smproj.CoreCompileInputs.cache
+C:\Users\al78887\source\repos\PharmaGlobal\PharmaGlobal\obj\Development\Model.asdatabase
+C:\Users\al78887\source\repos\PharmaGlobal\PharmaGlobal\obj\Development\Model.deploymentoptions
+C:\Users\al78887\source\repos\PharmaGlobal\PharmaGlobal\obj\Development\Model.deploymenttargets
